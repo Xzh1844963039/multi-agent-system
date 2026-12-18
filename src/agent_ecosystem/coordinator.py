@@ -194,8 +194,7 @@ def create_app(service: Any = None) -> FastAPI:
     try:
         from demo_results.scenario_1.web import router as meeting_room_demo_router
     except ImportError:
-        # The meeting-room demo backend was rebuilt from runtime snapshots and may
-        # be absent in a fresh checkout; the core dashboard must still start.
+        # Optional meeting-room demo router; the core dashboard works without it.
         meeting_room_demo_router = None
     if meeting_room_demo_router is not None:
         app.include_router(meeting_room_demo_router)
